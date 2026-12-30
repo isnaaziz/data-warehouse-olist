@@ -3,6 +3,10 @@ services:
     build: { context: .., dockerfile: deploy/Containerfile }
     restart: always
     env_file: .env
-    ports: ["8501:8501"]
+    networks: [proxy] # dijangkau Caddy try-out sebagai olist_dashboard_1:8501, tanpa port publik
     volumes:
       - ./sumber:/sumber:ro # archive.zip Kaggle untuk ETL, tidak masuk git
+
+networks:
+  proxy:
+    external: true # dibuat sekali di VPS: podman network create proxy
