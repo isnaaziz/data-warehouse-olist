@@ -6,3 +6,4 @@ deploy/sumber/
 archive.zip
 *.dump
 analisis/dashboard.html
+docs/*.pptx
